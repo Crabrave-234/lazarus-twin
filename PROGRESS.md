@@ -6,9 +6,9 @@ This file tracks your day-by-day learning and implementation progress for **Laza
 
 ## Current Status
 - **Active Phase:** Phase 1: Real-World Python, SQL & Web Payloads (Days 1–18)
-- **Current Day:** Day 1 (Completed) -> Ready for Day 2
-- **Status:** Day 1 Verified & Tested
-- **Last Action:** Implemented `verify_env.py` and `tests/test_env.py` validating PEP 668 isolation and Phase 1 dependencies. All tests passing.
+- **Current Day:** Day 2 (Completed) -> Ready for Day 3
+- **Status:** Day 2 Verified & Tested
+- **Last Action:** Implemented `capsule_io.py` and `tests/test_capsule_io.py` for robust JSON capsule serialization, atomic disk persistence, and deterministic sorting. All 15 tests passing.
 
 ---
 

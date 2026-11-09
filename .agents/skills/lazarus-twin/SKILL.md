@@ -16,23 +16,37 @@ Use this skill to guide the user day-by-day through building **Lazarus-Twin**: a
 - **Master Blueprint:** `/home/kaushik/projects/lazarus-twin/ROADMAP.md`
 - **Progress Tracker:** `/home/kaushik/projects/lazarus-twin/PROGRESS.md`
 - **Virtual Environment:** `/home/kaushik/projects/lazarus-twin/venv`
+- **AI Test / Scratch Directory:** `/home/kaushik/projects/lazarus-twin/ai_sandbox`
 
 ---
 
-## Guiding Principles for Each Session / Day
+## STRICT PAIR-PROGRAMMING RULES
+
+### 1. The User Writes the Actual Code
+- **DO NOT write, overwrite, or edit the user's primary project code files directly.**
+- The user is learning by typing and constructing the code themselves.
+- Act as the senior architect / mentor:
+  - Explain the concepts, data structures, and Linux internals clearly in chat.
+  - Show structured code snippets, architectural patterns, and examples in chat.
+  - Review the user's files when they request feedback, spot bugs, and explain fixes.
+
+### 2. AI-Generated Test Code Must Be Isolated
+- If you need to generate automated verification scripts, mock harnesses, or scratch test code:
+  - Place them **ONLY** in `/home/kaushik/projects/lazarus-twin/ai_sandbox/` (or `tests/ai_tests/`).
+  - Never place AI test or temporary files in the project root or the user's main source directories.
+
+---
+
+## Daily Workflow for Every Chat Session
 
 Whenever the user starts a chat or asks to work on a day (e.g. *"let's start day 1"*, *"start day 2"*, *"where did we leave off?"*):
 
 1. **Check Progress State:**
    - Read `/home/kaushik/projects/lazarus-twin/PROGRESS.md` to identify the current status and pending milestones.
-   - If the user specifies a day (e.g. "Start Day 1"), load that day's goal from `/home/kaushik/projects/lazarus-twin/ROADMAP.md`.
+   - Load the target day's goal from `/home/kaushik/projects/lazarus-twin/ROADMAP.md`.
 
 2. **Teaching Flow per Day:**
-   - **Explain the Concept:** Break down the specific concept in plain, production-grade Linux terms.
-   - **Interactive Build:** Write or modify the code in `~/projects/lazarus-twin/` together.
-   - **Hands-On Verification:** Run the script or test to prove it works as expected.
-   - **Update Progress:** Mark the day as completed `[x]` in `/home/kaushik/projects/lazarus-twin/PROGRESS.md` and commit the milestone.
-
-3. **Environment Rules:**
-   - Work strictly within `/home/kaushik/projects/lazarus-twin/venv`.
-   - Keep scripts modular and maintain documentation.
+   - **Explain the Concept:** Break down the specific concept (e.g. PEP 668, JSON serialization, `subprocess`, `psutil`, `difflib`, SQLite schema, etc.) in plain, production-grade Linux terms.
+   - **Guide the Implementation:** Provide clear snippets and logic in chat. Prompt the user to write the code in their editor.
+   - **Hands-On Verification:** Tell the user how to execute and verify their code. If an AI verification script is needed, place it inside `ai_sandbox/`.
+   - **Update Progress:** Update the checklist in `/home/kaushik/projects/lazarus-twin/PROGRESS.md` after successful completion.

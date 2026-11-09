@@ -24,7 +24,7 @@ def check_virtual_env() -> bool:
     print(f"[*] Python Interpreter : {sys.executable}")
     print(f"[*] Base Prefix        : {sys.base_prefix}")
     print(f"[*] Active Prefix      : {sys.prefix}")
-    
+
     if in_venv:
         print("[✓] PEP 668 Isolation  : Active (Isolated venv detected)")
         return True

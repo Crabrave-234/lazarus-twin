@@ -6,16 +6,16 @@ This file tracks your day-by-day learning and implementation progress for **Laza
 
 ## Current Status
 - **Active Phase:** Phase 1: Real-World Python, SQL & Web Payloads (Days 1–18)
-- **Current Day:** Day 2 (Completed) -> Ready for Day 3
-- **Status:** Day 2 Verified & Tested
-- **Last Action:** Implemented `capsule_io.py` validating ISO-8601 UTC timestamps, deterministic serialization (`sort_keys=True`), automatic directory creation, and error handling (`FileNotFoundError` / `JSONDecodeError`). Verified via `ai_sandbox/test_day2_verification.py`.
+- **Current Day:** Day 3 (Completed) -> Ready for Day 4
+- **Status:** Day 3 Verified & Tested
+- **Last Action:** Implemented `sys_commands.py` covering `run_command` with timeout and exception protection, `get_memory_summary()`, `get_disk_summary()`, and `get_top_processes()`. Verified via `ai_sandbox/test_day3_verification.py`.
 
 ---
 
 ## Phase 1 Checklist (Days 1–18)
 - [x] **Day 1**: Virtual Environments, `pip`, `requirements.txt`, Arch Linux PEP 668 isolation.
 - [x] **Day 2**: Dictionaries & JSON Files (`json.dumps`, `json.loads`, serialization).
-- [ ] **Day 3**: Running Arch Linux Commands in Python (`subprocess.run`).
+- [x] **Day 3**: Running Arch Linux Commands in Python (`subprocess.run`).
 - [ ] **Day 4**: Hardware Telemetry with `psutil` (CPU, RAM, swap metrics).
 - [ ] **Day 5**: Robust Exception Handling & Monitoring Loops (`try / except / finally`).
 - [ ] **Day 6**: Detecting Config Changes with `difflib` (line-by-line diffs).

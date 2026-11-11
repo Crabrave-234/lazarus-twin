@@ -6,15 +6,15 @@ This file tracks your day-by-day learning and implementation progress for **Laza
 
 ## Current Status
 - **Active Phase:** Phase 1: Real-World Python, SQL & Web Payloads (Days 1–18)
-- **Current Day:** Day 1 (Completed) -> Ready for Day 2
-- **Status:** Day 1 Verified & Tested
-- **Last Action:** Implemented `env_test.py` and `tests/test_env.py` validating PEP 668 isolation, Arch Linux environment, and Phase 1 dependencies. All 7 pytest checks passing.
+- **Current Day:** Day 2 (Completed) -> Ready for Day 3
+- **Status:** Day 2 Verified & Tested
+- **Last Action:** Implemented `capsule_io.py` validating ISO-8601 UTC timestamps, deterministic serialization (`sort_keys=True`), automatic directory creation, and error handling (`FileNotFoundError` / `JSONDecodeError`). Verified via `ai_sandbox/test_day2_verification.py`.
 
 ---
 
 ## Phase 1 Checklist (Days 1–18)
 - [x] **Day 1**: Virtual Environments, `pip`, `requirements.txt`, Arch Linux PEP 668 isolation.
-- [ ] **Day 2**: Dictionaries & JSON Files (`json.dumps`, `json.loads`, serialization).
+- [x] **Day 2**: Dictionaries & JSON Files (`json.dumps`, `json.loads`, serialization).
 - [ ] **Day 3**: Running Arch Linux Commands in Python (`subprocess.run`).
 - [ ] **Day 4**: Hardware Telemetry with `psutil` (CPU, RAM, swap metrics).
 - [ ] **Day 5**: Robust Exception Handling & Monitoring Loops (`try / except / finally`).

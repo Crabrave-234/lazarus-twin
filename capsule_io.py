@@ -1,9 +1,12 @@
+from datetime import datetime, timezone
 import json
-from datetime import datetime,timezone
+import os
 from pathlib import Path
+import tempfile
 from typing import Any, Dict
 
-def create_capsule(incident_id:str, service_name:str, exit_code:int, metrics:Dict[str, Any]) -> Dict[str, Any]:
+def create_capsule(incident_id: str, service_name: str, exit_code: int, metrics: Dict[str, Any]) -> Dict[str, Any]:
+    # status is GOOD on clean exit (0), CRASHED on any error code
     return {
         "version": "1.0",
         "incident_id": incident_id,
@@ -14,49 +17,43 @@ def create_capsule(incident_id:str, service_name:str, exit_code:int, metrics:Dic
         "metrics": metrics,
     }
 
-def save_capsule(capsule:Dict[str, Any], filepath:str|Path) -> Path:
-    path = Path(filepath)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(capsule, f, indent=2, sort_keys=True)
-    return path
+def save_capsule(capsule: Dict[str, Any], filepath: str | Path) -> Path:
+    target = Path(filepath).resolve()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    # serialize with deterministic key sorting for hashing/git diffs
+    payload = json.dumps(capsule, indent=2, sort_keys=True)
+    # write to sibling tmp file first, then atomic rename
+    fd, tmp_file = tempfile.mkstemp(dir=target.parent, prefix=".capsule_")
 
-def load_capsule(filepath:str|Path) -> Dict[str,Any]:
-    path = Path(filepath)
-    if not path.is_file():
-        raise FileNotFoundError(f"Capsule not found at {path}")
-    with open(path, "r", encoding="utf-8") as f:
-        data = json.load(f)
-    return data
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(tmp_file, target)
+    except Exception:
+        if os.path.exists(tmp_file):
+            os.unlink(tmp_file)
+        raise
 
-def main():
-    print("Creating test incident capsule...")
-    sample_metrics = {
-        "cpu_percent": 94.2,
-        "ram_mb": 2048.0,
-        "open_fds": 512,
-    }
+    return target
 
-    capsule = create_capsule(
-        incident_id="INC_2027_690",
-        service_name="ngnix-gateway",
-        exit_code=137,
-        metrics=sample_metrics
-    )
+def load_capsule(filepath: str | Path) -> Dict[str, Any]:
+    src = Path(filepath).resolve()
+    if not src.is_file():
+        raise FileNotFoundError(f"Capsule not found at {src}")
 
-    target_file = Path("capsules/test_capsule.json")
-    saved_path = save_capsule(capsule, target_file)
-    print(f"The capsule has been saved to: {target_file}")
-
-    loaded_capsule = load_capsule(target_file)
-    print(f"Loaded incident: {loaded_capsule['incident_id']}")
-    print(f"Service Name: {loaded_capsule['service_name']}")
-    print(f"server Status: {loaded_capsule['status']} (Exit code: {loaded_capsule['code']})")
-    print(f"Resource Metrics: {loaded_capsule['metrics']}")
+    with open(src, "r", encoding="utf-8") as stream:
+        return json.load(stream)
 
 if __name__ == "__main__":
-    main()
-
-
-
-
+    demo = create_capsule(
+        "INC-2027-01",
+        "nginx-gateway",
+        137,
+        {"cpu_percent": 98.4, "ram_mb": 1024.0},
+    )
+    saved = save_capsule(demo, "capsules/sample.json")
+    print(f"Saved: {saved}")
+    loaded = load_capsule(saved)
+    print(f"Loaded incident: {loaded['incident_id']} (status: {loaded['status']})")

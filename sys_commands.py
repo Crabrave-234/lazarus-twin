@@ -1,60 +1,26 @@
 import subprocess
+from typing import Dict, List
 
-def run_command(cmd:list[str],time:int=5) -> subprocess.CompletedProcess:
+def command_spawner(cmd: List[str], time: int = 5) -> subprocess.CompletedProcess:
     try:
-        cmd_result = subprocess.run(cmd, capture_output=True, text=True, timeout=time)
-        return cmd_result
-    except subprocess.TimeoutExpired:
-        print("The command timed out")
-        return subprocess.CompletedProcess(
-            args=cmd, returncode=124, stdout="", stderr="Command timed out"
+        proc = subprocess.run(
+            cmd,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            timeout=time,
         )
-    except FileNotFoundError:
-        print("The command is either not found or not installed")
-        return subprocess.CompletedProcess(
-            args=cmd, returncode=127, stdout="", stderr="Command not found"
-        )
+        return proc
 
-def get_memory_summary()->dict[str,int]:
-    memory_command = run_command(["free","-m"])
-    memory_result = memory_command.stdout
-    if memory_command.returncode != 0:
-        print(f"the command execution is failed due to error code: {memory_command.returncode}")
-    lines = memory_result.strip().split("\n")
-    formatted_stats = lines[1].split()
-    return {
-        "total_mb": int(formatted_stats[1]),
-        "used_mb": int(formatted_stats[2]),
-        "free_mb": int(formatted_stats[3]),
-        "available_mb": int(formatted_stats[6])
-    }
+    except subprocess.TimeoutExpired as exc:
+        return subprocess.CompletedProcess(cmd, 124, stdout="", stderr=str(exc)) #124 is timout signal
 
-def get_disk_summary(mount_point: str = "/")->dict[str,str]:
-    disk_command = run_command(["df","-h",mount_point])
-    disk_result = disk_command.stdout
-    if disk_command.returncode != 0:
-        print(f"the command execution is failed due to error code: {disk_command.returncode}")
-    lines = disk_result.strip().split("\n")
-    formatted_stats = lines[1].split()
-    return {
-        "filesystem": formatted_stats[0],
-        "total_size": formatted_stats[1],
-        "used": formatted_stats[2],
-        "free": formatted_stats[3],
-        "used_percent": formatted_stats[4],
-        "mountpoint": formatted_stats[5],
-    }
+    except FileNotFoundError as exc:
+        return subprocess.CompletedProcess(cmd, 127, stdout="", stderr=f"not found: {cmd[0]}") #127 is command not found signal
 
-def get_top_processes(limit:int=5)->list[str]:
-    processes_command = run_command(["ps", "-eo", "pid,%cpu,%mem,comm", "--sort=-%cpu"])
-    processes_result = processes_command.stdout.strip().split("\n")
-    return list(processes_result[:limit+1])
-
-def main():
-    print(get_memory_summary())
-    run_command(["hehhee"])
-    print(get_disk_summary())
-    print(get_top_processes())
+    except OSError as exc:
+        return subprocess.CompletedProcess(cmd, 1, stdout="", stderr=str(exc)) #1 is error signal
 
 if __name__ == "__main__":
-    main()
+    print("Test command")
+    print(command_spawner(["echo","Hello World"]).stdout)

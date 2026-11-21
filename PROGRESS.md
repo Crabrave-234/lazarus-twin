@@ -6,9 +6,9 @@ This file tracks your day-by-day learning and implementation progress for **Laza
 
 ## Current Status
 - **Active Phase:** Phase 1: Real-World Python, SQL & Web Payloads (Days 1–18)
-- **Current Day:** Day 5 (Completed) -> Ready for Day 6
-- **Status:** Day 5 Verified & Tested
-- **Last Action:** Implemented `monitor.py` covering continuous daemon polling, safe exception containment (`usage_capture`), bounded iterations, and graceful `KeyboardInterrupt` termination. Verified via `ai_sandbox/test_day5_verification.py`.
+- **Current Day:** Day 6 (Completed) -> Ready for Day 7
+- **Status:** Day 6 Verified & Tested
+- **Last Action:** Implemented `config_diff.py` using `difflib.unified_diff` and `difflib.ndiff` to detect, summarize, and compare configuration file drift. Verified via `ai_sandbox/test_day6_verification.py`.
 
 ---
 
@@ -18,7 +18,7 @@ This file tracks your day-by-day learning and implementation progress for **Laza
 - [x] **Day 3**: Running Arch Linux Commands in Python (`subprocess.run`).
 - [x] **Day 4**: Hardware Telemetry with `psutil` (CPU, RAM, swap metrics).
 - [x] **Day 5**: Robust Exception Handling & Monitoring Loops (`try / except / finally`).
-- [ ] **Day 6**: Detecting Config Changes with `difflib` (line-by-line diffs).
+- [x] **Day 6**: Detecting Config Changes with `difflib` (line-by-line diffs).
 - [ ] **Day 7**: Cryptographic Hashing with `hashlib` (SHA-256 state fingerprinting).
 - [ ] **Day 8**: SQLite in Python — Part 1 (`sqlite3`, database schema, table creation).
 - [ ] **Day 9**: SQLite in Python — Part 2 (parameterized queries, preventing SQL injection).

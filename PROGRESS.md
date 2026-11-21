@@ -6,9 +6,9 @@ This file tracks your day-by-day learning and implementation progress for **Laza
 
 ## Current Status
 - **Active Phase:** Phase 1: Real-World Python, SQL & Web Payloads (Days 1–18)
-- **Current Day:** Day 6 (Completed) -> Ready for Day 7
-- **Status:** Day 6 Verified & Tested
-- **Last Action:** Implemented `config_diff.py` using `difflib.unified_diff` and `difflib.ndiff` to detect, summarize, and compare configuration file drift. Verified via `ai_sandbox/test_day6_verification.py`.
+- **Current Day:** Day 8 (Completed) -> Ready for Day 9
+- **Status:** Day 8 Verified & Tested
+- **Last Action:** Implemented SQLite persistence layer (`db.py`), HTTP payload protocol envelopes (`http_payloads.py`), payload dispatcher (`payload_sender.py`), FastAPI REST server (`api.py`), and Pydantic schemas (`schemas.py`). Verified via `ai_sandbox/test_days_8_to_13_verification.py`.
 
 ---
 
@@ -19,13 +19,13 @@ This file tracks your day-by-day learning and implementation progress for **Laza
 - [x] **Day 4**: Hardware Telemetry with `psutil` (CPU, RAM, swap metrics).
 - [x] **Day 5**: Robust Exception Handling & Monitoring Loops (`try / except / finally`).
 - [x] **Day 6**: Detecting Config Changes with `difflib` (line-by-line diffs).
-- [ ] **Day 7**: Cryptographic Hashing with `hashlib` (SHA-256 state fingerprinting).
-- [ ] **Day 8**: SQLite in Python — Part 1 (`sqlite3`, database schema, table creation).
-- [ ] **Day 9**: SQLite in Python — Part 2 (parameterized queries, preventing SQL injection).
-- [ ] **Day 10**: HTTP & JSON Payloads Fundamentals (verbs, status codes, headers).
-- [ ] **Day 11**: Sending Payloads with `requests` (POSTing telemetry snapshots).
-- [ ] **Day 12**: Building a Local API with `FastAPI` & `uvicorn`.
-- [ ] **Day 13**: Payload Validation with `Pydantic`.
+- [x] **Day 7**: Cryptographic Hashing with `hashlib` (SHA-256 state fingerprinting).
+- [x] **Day 8**: SQLite in Python — Part 1 (`sqlite3`, database schema, table creation).
+- [x] **Day 9**: SQLite in Python — Part 2 (parameterized queries, preventing SQL injection).
+- [x] **Day 10**: HTTP & JSON Payloads Fundamentals (verbs, status codes, headers).
+- [x] **Day 11**: Sending Payloads with `requests` (POSTing telemetry snapshots).
+- [x] **Day 12**: Building a Local API with `FastAPI` & `uvicorn`.
+- [x] **Day 13**: Payload Validation with `Pydantic`.
 - [ ] **Day 14**: Reading Arch `journald` Logs (`journalctl -n 20 -p err -o json`).
 - [ ] **Day 15**: Writing Your First `systemd` User Service.
 - [ ] **Day 16**: Git Branching & GitHub Repository Setup.

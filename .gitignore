@@ -10,6 +10,8 @@ __pycache__/
 
 # Databases & local logs
 *.db
+*.db-wal
+*.db-shm
 *.sqlite3
 *.log
 

@@ -116,15 +116,3 @@ def send_incident_alert(
         context=context,
     )
     return send_payload(url, payload, timeout=timeout, auth_token=auth_token)
-
-
-if __name__ == "__main__":
-    # Test dispatch against httpbin or local endpoint
-    test_target = "https://httpbin.org/post"
-    print(f"[*] Dispatching live Arch Linux telemetry snapshot to {test_target}...")
-    result = send_telemetry_snapshot(test_target, timeout=8.0)
-    if result["success"]:
-        print(f"[+] Successfully sent! Status code: {result['status_code']}")
-        print(f"[+] Server echoed payload checksum: {result['response'].get('headers', {}).get('X-Lazarus-Signature')}")
-    else:
-        print(f"[-] Transmission failed ({result['status_code']}): {result['error']}")

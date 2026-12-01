@@ -6,7 +6,6 @@ import tempfile
 from typing import Any, Dict
 
 def create_capsule(incident_id: str, service_name: str, exit_code: int, metrics: Dict[str, Any]) -> Dict[str, Any]:
-    # status is GOOD on clean exit (0), CRASHED on any error code
     return {
         "version": "1.0",
         "incident_id": incident_id,
@@ -20,9 +19,7 @@ def create_capsule(incident_id: str, service_name: str, exit_code: int, metrics:
 def save_capsule(capsule: Dict[str, Any], filepath: str | Path) -> Path:
     target = Path(filepath).resolve()
     target.parent.mkdir(parents=True, exist_ok=True)
-    # serialize with deterministic key sorting for hashing/git diffs
     payload = json.dumps(capsule, indent=2, sort_keys=True)
-    # write to sibling tmp file first, then atomic rename
     fd, tmp_file = tempfile.mkstemp(dir=target.parent, prefix=".capsule_")
 
     try:
@@ -45,15 +42,3 @@ def load_capsule(filepath: str | Path) -> Dict[str, Any]:
 
     with open(src, "r", encoding="utf-8") as stream:
         return json.load(stream)
-
-if __name__ == "__main__":
-    demo = create_capsule(
-        "INC-2027-01",
-        "nginx-gateway",
-        137,
-        {"cpu_percent": 98.4, "ram_mb": 1024.0},
-    )
-    saved = save_capsule(demo, "capsules/sample.json")
-    print(f"Saved: {saved}")
-    loaded = load_capsule(saved)
-    print(f"Loaded incident: {loaded['incident_id']} (status: {loaded['status']})")

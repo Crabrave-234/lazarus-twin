@@ -20,7 +20,3 @@ def command_spawner(cmd: List[str], time: int = 5) -> subprocess.CompletedProces
 
     except OSError as exc:
         return subprocess.CompletedProcess(cmd, 1, stdout="", stderr=str(exc)) #1 is error signal
-
-if __name__ == "__main__":
-    print("Test command")
-    print(command_spawner(["echo","Hello World"]).stdout)

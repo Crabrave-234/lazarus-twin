@@ -66,12 +66,3 @@ def run_monitor(interval: float = 1.0, max_iterations: Optional[int] = None, ver
         "errors": errors,
     }
 
-if __name__ == "__main__":
-    daemon_results = run_monitor(interval=1,verbose=True)
-    print("\n" + "=" * 45)
-    print("--- Daemon Summary ---")
-    print(f"Total Iterations : {daemon_results['iterations']}")
-    print(f"Successful Ticks : {daemon_results['successes']}")
-    print(f"Failed Ticks     : {daemon_results['errors']}")
-    print("=" * 45)
-

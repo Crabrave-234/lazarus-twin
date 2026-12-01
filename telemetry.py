@@ -62,7 +62,3 @@ def get_system_resources() -> Dict[str, Any]:
             "percent": disk.percent,
         },
     }
-
-if __name__ == "__main__":
-    snapshot = get_system_resources()
-    print(json.dumps(snapshot, indent=2))

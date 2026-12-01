@@ -1,9 +1,3 @@
-"""
-Lazarus-Twin: HTTP & JSON Payload Protocol Utilities (Day 10).
-Defines standard payload envelopes, request/response headers,
-checksum signing, and HTTP status code mappings.
-"""
-
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -136,15 +130,3 @@ def build_incident_payload(
     }
     payload["checksum"] = compute_payload_signature(payload)
     return payload
-
-
-if __name__ == "__main__":
-    print("[*] Generating standard Lazarus telemetry payload envelope...")
-    sample_payload = build_telemetry_payload(
-        cpu_stats={"overall_percent": 14.2, "core_count": 8},
-        memory_stats={"percent": 65.4, "used_mb": 4200.0, "total_mb": 16000.0},
-    )
-    headers = get_standard_headers(signature=sample_payload["checksum"])
-    print("[+] Payload Generated:\n", json.dumps(sample_payload, indent=2))
-    print("[+] Request Headers:\n", json.dumps(headers, indent=2))
-    print("[+] Status 422 Info:", explain_status_code(422))

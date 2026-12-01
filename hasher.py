@@ -63,13 +63,3 @@ def hash_directory(
             state[entry.name] = hash_file(entry)
 
     return state
-
-
-if __name__ == "__main__":
-    # Quick manual demo
-    test_str = "Lazarus-Twin Mission Control"
-    print(f"Sample String Hash : {hash_bytes(test_str)}")
-    
-    # Hash current script itself
-    self_hash = hash_file(__file__)
-    print(f"Self File Hash     : {self_hash}")
